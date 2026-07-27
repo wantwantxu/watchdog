@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: watchdog-server
+  datasource:
+    url: jdbc:h2:file:./data/watchdog;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+      continue-on-error: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+watchdog:
+  server:
+    heartbeat-timeout-ms: 45000
+    probe-interval-ms: 30000
+    offline-check-interval-ms: 15000
+    default-fail-times: 3
+    cors-origins: "*"
+
+logging:
+  level:
+    com.watchdog: INFO

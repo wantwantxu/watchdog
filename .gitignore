@@ -1,0 +1,12 @@
+target/
+data/
+.tools/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+node_modules/
+watchdog-ui/dist/
+*.log
+.DS_Store

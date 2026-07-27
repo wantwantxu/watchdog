@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/watchdog?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+  sql:
+    init:
+      mode: never
+  mail:
+    host: ${WATCHDOG_MAIL_HOST:}
+    port: ${WATCHDOG_MAIL_PORT:465}
+    username: ${WATCHDOG_MAIL_USER:}
+    password: ${WATCHDOG_MAIL_PASS:}
+
+watchdog:
+  server:
+    heartbeat-timeout-ms: 45000
+    probe-interval-ms: 30000

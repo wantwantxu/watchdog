@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: watchdog-agent
+  main:
+    web-application-type: none
+
+watchdog:
+  server-url: http://127.0.0.1:8080
+  agent-id: agent-local-01
+  agent-name: watchdog-agent
+  server-collect-interval-ms: 30000
+  probe-interval-ms: 30000
+  heartbeat-interval-ms: 15000
+  probes: []
+#  probes:
+#    - type: REDIS
+#      name: local-redis
+#      host: 127.0.0.1
+#      port: 6379
+#    - type: DATABASE
+#      name: local-mysql
+#      jdbc-url: jdbc:mysql://127.0.0.1:3306/biz
+#      username: monitor
+#      password: monitor
+#    - type: MQTT
+#      name: local-emqx
+#      broker-url: tcp://127.0.0.1:1883
+#    - type: NGINX
+#      name: local-nginx
+#      status-url: http://127.0.0.1/nginx_status
+#    - type: BUSINESS
+#      name: order-lag
+#      jdbc-url: jdbc:mysql://127.0.0.1:3306/biz
+#      username: monitor
+#      password: monitor
+#      sql: "SELECT COUNT(*) AS lag FROM outbox WHERE status=0"
+#      warn-threshold: 100
+#      error-threshold: 1000
+
+logging:
+  level:
+    com.watchdog: INFO
