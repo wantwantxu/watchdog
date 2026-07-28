@@ -11,6 +11,9 @@ import java.lang.management.RuntimeMXBean;
 import java.lang.management.ThreadMXBean;
 import java.util.List;
 
+/**
+ * 采集当前 JVM 运行时指标。
+ */
 public class JvmCollector {
 
     public JvmMetric collect() {

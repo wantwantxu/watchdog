@@ -19,6 +19,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 仪表盘概览与实例查询。
+ */
 @Service
 @RequiredArgsConstructor
 public class DashboardService {

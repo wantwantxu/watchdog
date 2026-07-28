@@ -16,6 +16,9 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * 服务端探测执行与结果落库。
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

@@ -19,6 +19,9 @@ import org.springframework.stereotype.Component;
 import java.net.InetAddress;
 import java.util.UUID;
 
+/**
+ * Agent 定时采集、探测与心跳上报任务。
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor

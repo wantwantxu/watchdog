@@ -8,6 +8,9 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
+/**
+ * 启动时初始化默认告警规则。
+ */
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements ApplicationRunner {

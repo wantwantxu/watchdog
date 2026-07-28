@@ -29,6 +29,9 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
+/**
+ * 监控数据包入库与实例状态更新。
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

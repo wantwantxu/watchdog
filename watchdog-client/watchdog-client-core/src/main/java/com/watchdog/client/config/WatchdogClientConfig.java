@@ -3,6 +3,9 @@ package com.watchdog.client.config;
 import lombok.Builder;
 import lombok.Data;
 
+/**
+ * Client 监控运行时配置。
+ */
 @Data
 @Builder
 public class WatchdogClientConfig {

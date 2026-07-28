@@ -22,6 +22,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 告警通知分发（邮件、Webhook 等）。
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor

@@ -32,13 +32,12 @@ mvn spring-boot:run
 java -jar target/watchdog-server-1.0.0-SNAPSHOT.jar
 ```
 
-访问：http://127.0.0.1:8080  
-默认账号：`admin` / `admin123`
+访问：http://127.0.0.1:8080
 
 使用 MySQL：
 
 ```bash
-# 先执行 sql/schema.sql
+# 先执行 sql/schema.sql（含表/字段注释）；已有库可补跑 sql/schema-comments.sql
 java -jar target/watchdog-server-1.0.0-SNAPSHOT.jar --spring.profiles.active=mysql
 ```
 

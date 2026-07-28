@@ -15,6 +15,9 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * 定时离线检测与服务端探测任务。
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor

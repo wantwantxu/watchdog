@@ -23,6 +23,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/**
+ * 监控数据查询与管理接口。
+ */
 @RestController
 @RequestMapping("/api/v1")
 @RequiredArgsConstructor
@@ -143,15 +146,5 @@ public class QueryController {
                 .eq(WdJvmMetric::getInstanceId, instanceId)
                 .orderByDesc(WdJvmMetric::getCollectedAt)
                 .last("LIMIT " + Math.min(limit, 200))));
-    }
-
-    @PostMapping("/auth/login")
-    public ApiResponse<Map<String, String>> login(@RequestBody Map<String, String> body) {
-        String username = body.getOrDefault("username", "");
-        String password = body.getOrDefault("password", "");
-        if ("admin".equals(username) && "admin123".equals(password)) {
-            return ApiResponse.ok(Map.of("token", "watchdog-admin-token", "username", "admin"));
-        }
-        return ApiResponse.fail("invalid username or password");
     }
 }

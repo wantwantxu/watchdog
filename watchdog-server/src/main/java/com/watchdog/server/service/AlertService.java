@@ -18,6 +18,9 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * 告警判定、记录与通知触发。
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

@@ -12,6 +12,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
+/**
+ * 通过 HTTP 向 Server 上报监控数据包。
+ */
 public class HttpReporter {
 
     private static final Logger log = LoggerFactory.getLogger(HttpReporter.class);

@@ -8,6 +8,9 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Agent 端配置属性。
+ */
 @Data
 @Component
 @ConfigurationProperties(prefix = "watchdog")

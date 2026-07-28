@@ -11,6 +11,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 
+/**
+ * Watchdog Client Spring Boot 自动配置。
+ */
 @Configuration
 @EnableConfigurationProperties(WatchdogProperties.class)
 @ConditionalOnProperty(prefix = "watchdog", name = "enabled", havingValue = "true", matchIfMissing = true)

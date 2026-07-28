@@ -10,6 +10,9 @@ import org.springframework.web.servlet.resource.PathResourceResolver;
 
 import java.io.IOException;
 
+/**
+ * 前端 SPA 静态资源与路由转发配置。
+ */
 @Configuration
 public class SpaConfig implements WebMvcConfigurer {
 

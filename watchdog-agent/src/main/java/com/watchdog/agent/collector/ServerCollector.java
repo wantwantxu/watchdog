@@ -13,6 +13,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * 主机 CPU/内存/磁盘等指标采集。
+ */
 public class ServerCollector {
 
     private final SystemInfo systemInfo = new SystemInfo();
