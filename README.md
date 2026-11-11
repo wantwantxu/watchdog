@@ -1,10 +1,17 @@
 # Watchdog 监控平台
 
-灵活可配置的监控平台，参考 [Phoenix](https://gitee.com/monitoring-platform/phoenix) 四端架构实现。支持服务器、应用、Nginx / Redis / 数据库 / MQTT 及业务数据状态监控；第三方探测支持 **服务端集中探测** 与 **Agent 就近探测**。
+灵活可配置的轻量监控平台，参考 [Phoenix](https://gitee.com/monitoring-platform/phoenix) 四端架构。支持服务器、应用、Nginx / Redis / 数据库 / MQTT 及业务数据状态监控；第三方探测支持 **服务端集中探测** 与 **Agent 就近探测**。
 
-> 运行环境：JDK 11+、Maven 3.8+
+> 运行环境：JDK 11+、Maven 3.8+（UI 构建需 Node.js 18+）  
+> License：MIT
 
-## 模块
+## 架构概览
+
+```
+业务应用 (watchdog-client) ──上报──┐
+主机 Agent (watchdog-agent) ──上报──┼──► watchdog-server ──► watchdog-ui
+服务端集中探测 (SERVER 目标) ───────┘
+```
 
 | 模块 | 说明 |
 |------|------|
@@ -29,17 +36,23 @@ mvn -DskipTests clean install
 cd watchdog-server
 mvn spring-boot:run
 # 或
-java -jar target/watchdog-server-1.0.0-SNAPSHOT.jar
+java -jar target/watchdog-server-0.1.0.jar
 ```
 
 访问：http://127.0.0.1:8080
 
-使用 MySQL：
+使用 MySQL（先执行 `sql/schema.sql`；已有库可补跑 `sql/schema-comments.sql`）：
 
 ```bash
-# 先执行 sql/schema.sql（含表/字段注释）；已有库可补跑 sql/schema-comments.sql
-java -jar target/watchdog-server-1.0.0-SNAPSHOT.jar --spring.profiles.active=mysql
+# 默认连接 127.0.0.1 / root / root，可用环境变量覆盖
+set WATCHDOG_DB_URL=jdbc:mysql://127.0.0.1:3306/watchdog?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+set WATCHDOG_DB_USER=root
+set WATCHDOG_DB_PASS=root
+
+java -jar target/watchdog-server-0.1.0.jar --spring.profiles.active=mysql
 ```
+
+仓库中的数据库账号、探测示例均为 **本地测试占位**，请勿直接用于生产。
 
 ### 3. 构建 UI（产物写入 server 静态目录）
 
@@ -64,7 +77,7 @@ cd watchdog-agent
 mvn spring-boot:run
 ```
 
-编辑 `watchdog-agent/src/main/resources/application.yml` 配置本地探针。
+编辑 `watchdog-agent/src/main/resources/application.yml` 配置本地探针（示例已注释，均为 `127.0.0.1` 测试值）。
 
 ## 业务应用接入（无侵入）
 
@@ -74,7 +87,7 @@ Maven 依赖（需先 `mvn install`）：
 <dependency>
   <groupId>com.watchdog</groupId>
   <artifactId>watchdog-client-spring-boot-starter</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
@@ -104,7 +117,7 @@ watchdogMeter.gauge("order.lag", 12);
 ```yaml
 watchdog:
   server-url: http://127.0.0.1:8080
-  agent-id: agent-prod-01
+  agent-id: agent-demo-01
   probes:
     - type: REDIS
       name: local-redis
@@ -112,9 +125,9 @@ watchdog:
       port: 6379
     - type: DATABASE
       name: local-mysql
-      jdbc-url: jdbc:mysql://127.0.0.1:3306/biz
-      username: monitor
-      password: monitor
+      jdbc-url: jdbc:mysql://127.0.0.1:3306/demo
+      username: demo
+      password: demo
     - type: MQTT
       name: local-emqx
       broker-url: tcp://127.0.0.1:1883
@@ -123,9 +136,9 @@ watchdog:
       status-url: http://127.0.0.1/nginx_status
     - type: BUSINESS
       name: order-lag
-      jdbc-url: jdbc:mysql://127.0.0.1:3306/biz
-      username: monitor
-      password: monitor
+      jdbc-url: jdbc:mysql://127.0.0.1:3306/demo
+      username: demo
+      password: demo
       sql: "SELECT COUNT(*) AS lag FROM outbox WHERE status=0"
       warn-threshold: 100
       error-threshold: 1000
@@ -139,10 +152,22 @@ watchdog:
 
 在 UI「配置」中添加通知渠道：
 
-- **WEBHOOK**：`{"url":"https://oapi.dingtalk.com/robot/send?access_token=xxx"}`
-- **EMAIL**：配置 `spring.mail.*` 后使用 `{"to":"a@x.com","from":"monitor@x.com"}`
+- **WEBHOOK**：`{"url":"https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN"}`
+- **EMAIL**：配置 `WATCHDOG_MAIL_*` / `spring.mail.*` 后使用 `{"to":"ops@example.com","from":"watchdog@example.com"}`
 
 连续失败次数默认 3 次触发，实例心跳超时默认 45 秒判定离线。
+
+## 环境变量（可选）
+
+| 变量 | 说明 | 默认（测试） |
+|------|------|--------------|
+| `WATCHDOG_DB_URL` | MySQL JDBC URL | `jdbc:mysql://127.0.0.1:3306/watchdog?...` |
+| `WATCHDOG_DB_USER` | 数据库用户 | `root` |
+| `WATCHDOG_DB_PASS` | 数据库密码 | `root` |
+| `WATCHDOG_MAIL_HOST` | SMTP 主机 | 空 |
+| `WATCHDOG_MAIL_PORT` | SMTP 端口 | `465` |
+| `WATCHDOG_MAIL_USER` | 邮箱账号 | 空 |
+| `WATCHDOG_MAIL_PASS` | 邮箱密码 | 空 |
 
 ## API 摘要
 
@@ -158,3 +183,15 @@ watchdog:
 ## 技术栈
 
 Java 11、Spring Boot 2.7、MyBatis-Plus、H2/MySQL、OSHI、Jedis、Eclipse Paho、Vue3、Vite
+
+## 开源说明
+
+- 仓库内配置均为本地演示数据，不含生产主机、账号、Token。
+- 本地运行产生的 H2 数据目录（`data/`）已加入 `.gitignore`，请勿提交。
+- 生产部署请自行更换数据库口令、邮件凭据，并为通知 Webhook 使用独立 Token。
+
+## 联系 / 接私活
+
+有定制开发、部署协助或相关监控需求，欢迎邮件联系：
+
+**15091153@qq.com**

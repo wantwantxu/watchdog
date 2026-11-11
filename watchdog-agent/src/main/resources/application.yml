@@ -12,6 +12,7 @@ watchdog:
   probe-interval-ms: 30000
   heartbeat-interval-ms: 15000
   probes: []
+# 以下为本地测试示例，按需取消注释并改成你的环境
 #  probes:
 #    - type: REDIS
 #      name: local-redis
@@ -19,9 +20,9 @@ watchdog:
 #      port: 6379
 #    - type: DATABASE
 #      name: local-mysql
-#      jdbc-url: jdbc:mysql://127.0.0.1:3306/biz
-#      username: monitor
-#      password: monitor
+#      jdbc-url: jdbc:mysql://127.0.0.1:3306/demo
+#      username: demo
+#      password: demo
 #    - type: MQTT
 #      name: local-emqx
 #      broker-url: tcp://127.0.0.1:1883
@@ -30,12 +31,13 @@ watchdog:
 #      status-url: http://127.0.0.1/nginx_status
 #    - type: BUSINESS
 #      name: order-lag
-#      jdbc-url: jdbc:mysql://127.0.0.1:3306/biz
-#      username: monitor
-#      password: monitor
+#      jdbc-url: jdbc:mysql://127.0.0.1:3306/demo
+#      username: demo
+#      password: demo
 #      sql: "SELECT COUNT(*) AS lag FROM outbox WHERE status=0"
 #      warn-threshold: 100
 #      error-threshold: 1000
+
 
 logging:
   level:

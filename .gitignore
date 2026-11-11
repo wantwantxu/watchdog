@@ -1,12 +1,40 @@
+# Build
 target/
+*.class
+*.jar
+*.war
+*.log
+
+# Runtime / local data
 data/
-.tools/
+**/data/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# IDE / tools
 .idea/
 *.iml
 .classpath
 .project
 .settings/
+.vscode/
+.tools/
+
+# Node
 node_modules/
 watchdog-ui/dist/
-*.log
+npm-debug.log*
+yarn-error.log*
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.local
+application-local.yml
+application-local.properties
+
+# OS
 .DS_Store
+Thumbs.db

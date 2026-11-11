@@ -6,10 +6,11 @@ spring:
     activate:
       on-profile: mysql
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/watchdog?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    # 以下为本地测试默认值，生产请用环境变量覆盖
+    url: ${WATCHDOG_DB_URL:jdbc:mysql://127.0.0.1:3306/watchdog?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: root
-    password: root
+    username: ${WATCHDOG_DB_USER:root}
+    password: ${WATCHDOG_DB_PASS:root}
   sql:
     init:
       mode: never
