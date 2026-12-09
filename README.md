@@ -180,9 +180,43 @@ watchdog:
 | GET | `/api/v1/alerts` | 告警列表 |
 | GET/POST | `/api/v1/notify-channels` | 通知渠道 |
 
+## 新版 UI（PC + APP + H5）
+
+新版前端与移动端独立成目录，当前使用内置 Mock 数据，可脱离后端独立运行演示完整监控场景。
+
+| 目录 | 技术栈 | 说明 |
+|------|--------|------|
+| `watchdog-web` | Vue 3 + Vite + Pinia + Tailwind CSS + ECharts | PC 端综合监控平台，含监控中心与配置中心共 20+ 页面 |
+| `watchdog-mobile` | Flutter 3 + Provider | APP 端移动运维监控中心，4 个 Tab + 详情滑页 + 底部操作面板；**一套源码同时编译原生 App 与 Web**，界面功能一致 |
+| `watchdog-mobile-h5` | Vue 3 + Vite + Tailwind CSS + ECharts | 临时浏览器预览版（本机无 Flutter SDK 时的替代），功能与 Flutter 版对齐；有 SDK 后应以 Flutter Web 为准 |
+
+```bash
+# PC 端
+cd watchdog-web
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # 产物在 dist/
+
+# APP 端原生（需先安装 Flutter 3.22+ SDK（Dart 3.4+））
+cd watchdog-mobile
+flutter pub get
+flutter run                      # 手机 / 模拟器
+flutter build web                # H5，产物在 build/web/
+npx serve build/web              # 本地预览 Web 版（或 python -m http.server）
+
+# 临时 H5 预览（无 Flutter SDK 时可用；有 SDK 后应改用 flutter build web）
+cd watchdog-mobile-h5
+npm install
+npm run dev                      # http://localhost:5174
+```
+
+> 手机端与 H5 端共用 `watchdog-mobile` 这一套 Flutter 源码，只是运行环境不同（原生 vs 浏览器），界面与功能完全一致。`kIsWeb` 仅用于跳过 Web 上不存在的原生状态栏样式设置。`watchdog-mobile-h5` 是本机未安装 Flutter SDK 时的临时替代预览，待 SDK 就绪后可移除。
+
+> 开发规范参考 [alibaba/open-code-review](https://github.com/alibaba/open-code-review)：源码文件带 SPDX 头、注释只解释「为什么」、LF 换行、提交信息用英文。
+
 ## 技术栈
 
-Java 11、Spring Boot 2.7、MyBatis-Plus、H2/MySQL、OSHI、Jedis、Eclipse Paho、Vue3、Vite
+Java 11、Spring Boot 2.7、MyBatis-Plus、H2/MySQL、OSHI、Jedis、Eclipse Paho、Vue3、Vite、Pinia、Flutter
 
 ## 开源说明
 

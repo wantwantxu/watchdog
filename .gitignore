@@ -5,9 +5,8 @@ target/
 *.war
 *.log
 
-# Runtime / local data
-data/
-**/data/
+# Runtime / local data (root-level only; frontend src/data holds source modules)
+/data/
 *.mv.db
 *.trace.db
 *.lock.db
@@ -21,11 +20,24 @@ data/
 .vscode/
 .tools/
 
+# Agent workspace (local working notes, not part of the release)
+.workbuddy/
+
 # Node
 node_modules/
 watchdog-ui/dist/
+watchdog-web/dist/
+watchdog-mobile-h5/dist/
 npm-debug.log*
 yarn-error.log*
+
+# Flutter / Dart
+watchdog-mobile/.dart_tool/
+watchdog-mobile/.flutter-plugins
+watchdog-mobile/.flutter-plugins-dependencies
+watchdog-mobile/.packages
+watchdog-mobile/build/
+watchdog-mobile/.idea/
 
 # Env / secrets
 .env
